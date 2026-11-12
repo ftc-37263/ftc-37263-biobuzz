@@ -24,7 +24,6 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -52,6 +51,8 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 //@Disabled
 public class BioBuzzStarterbotTeleopMecanum extends OpMode {
 
+
+
     // Declare OpMode members.
     private DcMotor leftFrontDrive = null;
     private DcMotor leftBackDrive = null;
@@ -74,9 +75,15 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1275; //2678 RPM
+    public final int STARTER_LAUNCHER_TARGET_VELOCITY = 1275; //2678 RPM
     //1300 & 1250 - good but just enough to get it in
-    public final int LAUNCHER_MIN_VELOCITY = 1225; //2571 RPM
+    int launcherTargetVelocity = STARTER_LAUNCHER_TARGET_VELOCITY;
+    //Amount that velocity is changed when a or y is pressed.
+    public static final int LAUNCHER_VELOCITY_INCREMENT = 5;
+    //Difference between min and target velocity
+    public static final int LAUNCHER_VELOCITY_WINDOW = 50;
+    int launcherMinVelocity = STARTER_LAUNCHER_TARGET_VELOCITY - LAUNCHER_VELOCITY_WINDOW;
+    //public final int LAUNCHER_MIN_VELOCITY = STARTER_LAUNCHER_TARGET_VELOCITY - 50; //2571 RPM
     //1350 and 1300 are good for corner shot
 
 
@@ -279,8 +286,20 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
          * holding down the right gamepad. If they are, then we want to start spinning up the launcher.
          * Otherwise, we start spinning the launcher down.
          */
+       // Changes launcher target and minimum velocity when we press y (increases) or a(decreases) on gamepad 2.
+        // Also, if back is pressed it resets
+
+        if (gamepad2.yWasPressed()) {
+            launcherTargetVelocity += LAUNCHER_VELOCITY_INCREMENT;
+        } else if (gamepad2.aWasPressed()) {
+            launcherTargetVelocity -= LAUNCHER_VELOCITY_INCREMENT;
+        } else if (gamepad2.backWasPressed()) {
+            launcherTargetVelocity = STARTER_LAUNCHER_TARGET_VELOCITY;
+        }
+        launcherMinVelocity = launcherTargetVelocity - 50;
+
         if (gamepad2.right_bumper) {
-            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+            launcher.setVelocity(launcherTargetVelocity);
         } else {
             launcher.setVelocity(0);
         }
@@ -293,8 +312,10 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
          * inside the hopper.
          */
         telemetry.addData("launcherpower", "launcher power (%.2f)", launcher.getVelocity());
+        telemetry.addData("current launcher target velocity", "launcher target velocity (%d)", launcherTargetVelocity);
+        telemetry.addData("current launcher min  velocity", "launcher min velocity (%d)", launcherMinVelocity);
 
-        if (gamepad2.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) { //ready to shoot condtion
+        if (gamepad2.right_bumper && launcher.getVelocity() > launcherMinVelocity) { //ready to shoot condtion
             windmillServo.setPower(1);
             intakePower += 0.5;
         } else {
