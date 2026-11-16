@@ -52,7 +52,6 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 public class BioBuzzStarterbotTeleopMecanum extends OpMode {
 
 
-
     // Declare OpMode members.
     private DcMotor leftFrontDrive = null;
     private DcMotor leftBackDrive = null;
@@ -82,6 +81,8 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     public static final int LAUNCHER_VELOCITY_INCREMENT = 5;
     //Difference between min and target velocity
     public static final int LAUNCHER_VELOCITY_WINDOW = 50;
+    public static final int CORNER_LAUNCHER_TARGET_VELOCITY = 1300;
+    // Starting velocity for shooting from the corner of the field
     int launcherMinVelocity = STARTER_LAUNCHER_TARGET_VELOCITY - LAUNCHER_VELOCITY_WINDOW;
     //public final int LAUNCHER_MIN_VELOCITY = STARTER_LAUNCHER_TARGET_VELOCITY - 50; //2571 RPM
     //1350 and 1300 are good for corner shot
@@ -293,8 +294,10 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
             launcherTargetVelocity += LAUNCHER_VELOCITY_INCREMENT;
         } else if (gamepad2.aWasPressed()) {
             launcherTargetVelocity -= LAUNCHER_VELOCITY_INCREMENT;
-        } else if (gamepad2.backWasPressed()) {
+        } else if (gamepad2.xWasPressed()) {
             launcherTargetVelocity = STARTER_LAUNCHER_TARGET_VELOCITY;
+        } else if (gamepad2.bWasPressed()) {
+            launcherTargetVelocity = CORNER_LAUNCHER_TARGET_VELOCITY;
         }
         launcherMinVelocity = launcherTargetVelocity - 50;
 
