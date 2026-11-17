@@ -6,12 +6,13 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous(name = "Basic Shooting Auto", group = "Linear OpMode")
 public class BasicShootingAuto extends LinearOpMode {
 
     //Declare Servo and Launcher
-
+    private ElapsedTime runtime = new ElapsedTime();
     private DcMotorEx launcher = null;
     private CRServo windmillServo = null;
 
@@ -34,7 +35,7 @@ public class BasicShootingAuto extends LinearOpMode {
         windmillServo.setPower(0);
 
         //Shooting Sequence
-        while (true) {
+        while (runtime.seconds() < 10.0)  {
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
 
             if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
@@ -44,6 +45,6 @@ public class BasicShootingAuto extends LinearOpMode {
             }
         }
         //telemetry.addData("Shooting", "Complete");
-
+//TODO don't forget to park !!!!!!!!
     }
 }
