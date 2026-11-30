@@ -81,7 +81,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     public static final int LAUNCHER_VELOCITY_INCREMENT = 5;
     //Difference between min and target velocity
     public static final int LAUNCHER_VELOCITY_WINDOW = 50;
-    public static final int CORNER_LAUNCHER_TARGET_VELOCITY = 1300;
+    public static final int CORNER_LAUNCHER_TARGET_VELOCITY = 1350;
     // Starting velocity for shooting from the corner of the field
     int launcherMinVelocity = STARTER_LAUNCHER_TARGET_VELOCITY - LAUNCHER_VELOCITY_WINDOW;
     //public final int LAUNCHER_MIN_VELOCITY = STARTER_LAUNCHER_TARGET_VELOCITY - 50; //2571 RPM
@@ -300,7 +300,6 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
             launcherTargetVelocity = CORNER_LAUNCHER_TARGET_VELOCITY;
         }
         launcherMinVelocity = launcherTargetVelocity - 50;
-
         if (gamepad2.right_bumper) {
             launcher.setVelocity(launcherTargetVelocity);
         } else {
@@ -318,7 +317,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
         telemetry.addData("current launcher target velocity", "launcher target velocity (%d)", launcherTargetVelocity);
         telemetry.addData("current launcher min  velocity", "launcher min velocity (%d)", launcherMinVelocity);
 
-        if (gamepad2.right_bumper && launcher.getVelocity() > launcherMinVelocity) { //ready to shoot condtion
+        if (gamepad2.right_bumper && launcher.getVelocity() > launcherMinVelocity) { //ready to shoot condition
             windmillServo.setPower(1);
             intakePower += 0.5;
         } else {
