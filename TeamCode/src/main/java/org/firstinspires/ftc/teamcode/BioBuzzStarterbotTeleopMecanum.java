@@ -86,6 +86,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     int launcherMinVelocity = STARTER_LAUNCHER_TARGET_VELOCITY - LAUNCHER_VELOCITY_WINDOW;
     //public final int LAUNCHER_MIN_VELOCITY = STARTER_LAUNCHER_TARGET_VELOCITY - 50; //2571 RPM
     //1350 and 1300 are good for corner shot
+    boolean joystickEnabled = true;
 
 
     /*
@@ -290,21 +291,30 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
        // Changes launcher target and minimum velocity when we press y (increases) or a(decreases) on gamepad 2.
         // Also, if back is pressed it resets
 
-        if (gamepad2.yWasPressed()) {
+        if (gamepad2.left_stick_y < 0 && joystickEnabled) {
             launcherTargetVelocity += LAUNCHER_VELOCITY_INCREMENT;
-        } else if (gamepad2.aWasPressed()) {
+            joystickEnabled = false;
+        } else if (gamepad2.left_stick_y > 0 && joystickEnabled) {
             launcherTargetVelocity -= LAUNCHER_VELOCITY_INCREMENT;
-        } else if (gamepad2.xWasPressed()) {
+            joystickEnabled = false;
+        } else if (gamepad2.xWasPressed()) { // Preset for straight into flower with HOGBACK wheel
             launcherTargetVelocity = STARTER_LAUNCHER_TARGET_VELOCITY;
-        } else if (gamepad2.bWasPressed()) {
+        } else if (gamepad2.bWasPressed()) { // Preset for the corner by ramming into the corner with HOGBACK wheel
             launcherTargetVelocity = CORNER_LAUNCHER_TARGET_VELOCITY;
         }
+        //Resets joystickEnable if joystick is neutral
+        if (gamepad2.left_stick_y == 0) {
+            joystickEnabled = true;
+        }
         launcherMinVelocity = launcherTargetVelocity - 50;
+        // Tells everything to start getting ready to shoot
         if (gamepad2.right_bumper) {
             launcher.setVelocity(launcherTargetVelocity);
         } else {
             launcher.setVelocity(0);
         }
+        // Telemetry for the joystick enabled
+        telemetry.addData("Joystick enabled = ", joystickEnabled);
 
         /*
          * Here we ask if the driver is currently pressing the right bumper, AND the launcher is
