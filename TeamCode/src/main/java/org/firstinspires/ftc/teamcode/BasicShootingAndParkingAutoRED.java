@@ -71,17 +71,21 @@ public class BasicShootingAndParkingAutoRED extends LinearOpMode {
         telemetry.addData("Shooting", "Complete");
         // at 10 seconds
 
-        leftFrontDrive.setPower(0.5);
-        rightFrontDrive.setPower(0.5);
-        leftBackDrive.setPower(0.5);
-        rightBackDrive.setPower(0.5);
+        leftFrontDrive.setPower(-0.5);
+        rightFrontDrive.setPower(-0.5);
+        leftBackDrive.setPower(-0.5);
+        rightBackDrive.setPower(-0.5);
+        while (opModeIsActive() && runtime.seconds() < 10.75) {
+            telemetry.addData("Path", "Complete");
+            telemetry.update();
+        }
 
         leftFrontDrive.setPower(-1);
         rightFrontDrive.setPower(1);
         leftBackDrive.setPower(1);
         rightBackDrive.setPower(-1);
 
-        while (opModeIsActive() && runtime.seconds() < 11.5) {
+        while (opModeIsActive() && runtime.seconds() < 12.3) {
             telemetry.addData("Path", "Complete");
             telemetry.update();
         }
