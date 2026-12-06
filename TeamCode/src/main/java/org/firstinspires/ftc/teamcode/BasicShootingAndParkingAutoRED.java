@@ -21,9 +21,9 @@ public class BasicShootingAndParkingAutoRED extends LinearOpMode {
     private DcMotor rightBackDrive = null;
 
 
-    final public int LAUNCHER_TARGET_VELOCITY = 1275; //2850.5 RPM
+    final public int LAUNCHER_TARGET_VELOCITY = 1560; //2850.5 RPM
     //1300 & 1250 - good but just enough to get it in
-    final public int LAUNCHER_MIN_VELOCITY = 1225; // 2738.7RPM
+    final public int LAUNCHER_MIN_VELOCITY = 1510; // 2738.7RPM
 
     //1350 and 1300 are good for corner shot
     @Override
@@ -75,7 +75,7 @@ public class BasicShootingAndParkingAutoRED extends LinearOpMode {
         rightFrontDrive.setPower(-0.5);
         leftBackDrive.setPower(-0.5);
         rightBackDrive.setPower(-0.5);
-        while (opModeIsActive() && runtime.seconds() < 10.75) {
+        while (opModeIsActive() && runtime.seconds() < 10.5) {
             telemetry.addData("Path", "Complete");
             telemetry.update();
         }
@@ -85,7 +85,7 @@ public class BasicShootingAndParkingAutoRED extends LinearOpMode {
         leftBackDrive.setPower(1);
         rightBackDrive.setPower(-1);
 
-        while (opModeIsActive() && runtime.seconds() < 12.3) {
+        while (opModeIsActive() && runtime.seconds() < 12.07) {
             telemetry.addData("Path", "Complete");
             telemetry.update();
         }
