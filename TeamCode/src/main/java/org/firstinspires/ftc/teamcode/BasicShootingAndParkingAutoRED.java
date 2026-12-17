@@ -63,6 +63,7 @@ public class BasicShootingAndParkingAutoRED extends LinearOpMode {
 
             if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
                 windmillServo.setPower(1);
+                telemetry.addData("launcherpower", "launcher power (%.2f)", launcher.getVelocity());
             } else {
                 windmillServo.setPower(0);
             }

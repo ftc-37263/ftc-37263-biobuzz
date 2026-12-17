@@ -74,14 +74,14 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int STARTER_LAUNCHER_TARGET_VELOCITY = 1560; //2678 RPM for wrong value
+    public final int STARTER_LAUNCHER_TARGET_VELOCITY = 1625; //2678 RPM for wrong value
     //1300 & 1250 - good but just enough to get it in
     int launcherTargetVelocity = STARTER_LAUNCHER_TARGET_VELOCITY;
     //Amount that velocity is changed when a or y is pressed.
     public static final int LAUNCHER_VELOCITY_INCREMENT = 20;
     //Difference between min and target velocity
-    public static final int LAUNCHER_VELOCITY_WINDOW = 50;
-    public static final int CORNER_LAUNCHER_TARGET_VELOCITY = 1650;
+    public static final int LAUNCHER_VELOCITY_WINDOW = 30;
+    public static final int CORNER_LAUNCHER_TARGET_VELOCITY = 1700;
     // Starting velocity for shooting from the corner of the field
     int launcherMinVelocity = STARTER_LAUNCHER_TARGET_VELOCITY - LAUNCHER_VELOCITY_WINDOW;
     //public final int LAUNCHER_MIN_VELOCITY = STARTER_LAUNCHER_TARGET_VELOCITY - 50; //2571 RPM
@@ -329,7 +329,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
 
         if (gamepad2.right_bumper && launcher.getVelocity() > launcherMinVelocity) { //ready to shoot condition
             windmillServo.setPower(1);
-            intakePower += 0.5;
+            //competing for power: intakePower += 0.5;
         } else {
             windmillServo.setPower(0);
         }
